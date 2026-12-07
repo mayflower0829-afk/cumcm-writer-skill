@@ -1,0 +1,222 @@
+{
+  "version": "4.0.0",
+  "skill": "cumcm-paper-writer",
+  "policy": {
+    "entry": "每次进入或切换工作流，先解析 workflow_id，再立即读取 mandatory；用户无需再次提醒。",
+    "reuse": "同一连续工作流内，mandatory 文件未变化时可复用已读内容；切换工作流、文件被修改或任务范围变化时重新解析。",
+    "postcheck": "正文型工作流完成后自动读取 postcheck，仅检查本次输出；终审型工作流不设 postcheck。",
+    "no_global_scan": "除 final-review / submission-package / 用户明确全面审稿外，禁止自动扩展为全量 reference 或全文审稿。",
+    "authority": "路由只决定读什么；修改边界、备份、真实性与交付口径以 references/revision-contract.md 和用户当前指令为准。"
+  },
+  "workflows": {
+    "stage-draft": {
+      "label": "阶段稿/框架起草",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/template-style-profile.md",
+        "references/writing-language.md"
+      ],
+      "conditional": [
+        "references/abstract-rules.md",
+        "references/three-round-evidence.md"
+      ],
+      "postcheck": []
+    },
+    "solve-integrate": {
+      "label": "分问材料/模型正文整合",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/formula-generation.md",
+        "references/writing-language.md"
+      ],
+      "conditional": [
+        "references/font-rules.md",
+        "references/template-style-profile.md",
+        "references/three-round-evidence.md"
+      ],
+      "postcheck": [
+        "references/self-check-checklist.md"
+      ]
+    },
+    "results-evidence": {
+      "label": "结果/检验/灵敏度/模型评价",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/self-check-checklist.md",
+        "references/three-round-evidence.md"
+      ],
+      "conditional": [
+        "references/case-study.md",
+        "references/writing-language.md"
+      ],
+      "postcheck": [
+        "references/anti-ai.md"
+      ]
+    },
+    "abstract": {
+      "label": "摘要与关键词",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/abstract-rules.md",
+        "references/user-rules.md"
+      ],
+      "conditional": [
+        "references/writing-language.md",
+        "references/plagiarism-control.md"
+      ],
+      "postcheck": [
+        "references/self-check-checklist.md"
+      ]
+    },
+    "formula-edit": {
+      "label": "公式/编号/符号上下标",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/formula-generation.md",
+        "references/font-rules.md",
+        "references/user-rules.md"
+      ],
+      "conditional": [
+        "references/layout-spec.md",
+        "references/page-break-control.md"
+      ],
+      "postcheck": [
+        "references/self-check-checklist.md"
+      ]
+    },
+    "figures-tables": {
+      "label": "图表/并排/题注/表格",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/user-rules.md",
+        "references/layout-spec.md"
+      ],
+      "conditional": [
+        "references/page-break-control.md",
+        "references/formula-generation.md",
+        "references/template-style-profile.md"
+      ],
+      "postcheck": [
+        "references/self-check-checklist.md"
+      ]
+    },
+    "docx-format": {
+      "label": "整篇排版/字体/分页",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/user-rules.md",
+        "references/layout-spec.md",
+        "references/font-rules.md",
+        "references/page-break-control.md",
+        "references/template-style-profile.md"
+      ],
+      "conditional": [
+        "references/formula-generation.md",
+        "references/abstract-rules.md"
+      ],
+      "postcheck": [
+        "references/self-check-checklist.md"
+      ]
+    },
+    "local-revision": {
+      "label": "基于现稿局部修改",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/user-rules.md"
+      ],
+      "conditional": [
+        "references/writing-language.md",
+        "references/formula-generation.md",
+        "references/font-rules.md",
+        "references/layout-spec.md",
+        "references/page-break-control.md"
+      ],
+      "postcheck": [
+        "references/self-check-checklist.md"
+      ]
+    },
+    "anti-template": {
+      "label": "扩写/去模板化/查重控制",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/anti-ai.md",
+        "references/plagiarism-control.md",
+        "references/writing-language.md"
+      ],
+      "conditional": [
+        "references/template-style-profile.md"
+      ],
+      "postcheck": []
+    },
+    "read-only-review": {
+      "label": "只检查不修改",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/self-check-checklist.md"
+      ],
+      "conditional": [
+        "references/failure-modes.md",
+        "references/user-rules.md"
+      ],
+      "postcheck": []
+    },
+    "final-review": {
+      "label": "定稿/终审/提交前总检",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/self-check-checklist.md",
+        "references/user-rules.md",
+        "references/layout-spec.md",
+        "references/font-rules.md",
+        "references/page-break-control.md",
+        "references/ai-compliance.md"
+      ],
+      "conditional": [
+        "references/support-materials.md",
+        "references/round2-rules.md",
+        "references/failure-modes.md",
+        "references/plagiarism-control.md"
+      ],
+      "postcheck": []
+    },
+    "ai-compliance": {
+      "label": "AI 使用声明",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/ai-compliance.md"
+      ],
+      "conditional": [
+        "references/round2-rules.md",
+        "references/support-materials.md"
+      ],
+      "postcheck": []
+    },
+    "submission-package": {
+      "label": "提交包/PDF/支撑材料",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/support-materials.md",
+        "references/ai-compliance.md"
+      ],
+      "conditional": [
+        "references/round2-rules.md",
+        "references/user-rules.md"
+      ],
+      "postcheck": []
+    },
+    "skill-maintenance": {
+      "label": "修改 skill 本身",
+      "mandatory": [
+        "references/revision-contract.md",
+        "references/changelog.md",
+        "references/environment.md",
+        "references/three-round-evidence.md"
+      ],
+      "conditional": [
+        "references/failure-modes.md",
+        "references/collaboration-pipeline.md"
+      ],
+      "postcheck": []
+    }
+  }
+}

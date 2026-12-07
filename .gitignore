@@ -1,0 +1,24 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 论文与本地产出（不随仓库分发）
+*.docx
+*.pdf
+*.zip
+work/
+output/
+
+# 本地私密配置
+.env
+*.local

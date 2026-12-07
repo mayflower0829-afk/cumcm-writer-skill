@@ -1,0 +1,4 @@
+interface:
+  display_name: "国赛数学建模论文主笔"
+  short_description: "整合建模材料撰写国赛 Word 论文，保留用户排版并逐项自检"
+  default_prompt: "使用 $cumcm-paper-writer 基于当前材料和版本撰写或修改国赛论文。先判定 workflow_id 并自动读取该工作流必读文件；只处理授权范围，缺结果时先完成有实质内容的阶段稿，保留未授权修改的排版，自检后日常交付 DOCX。"
